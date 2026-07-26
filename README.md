@@ -8,6 +8,8 @@
 
 **Digital Life Companion Framework**
 
+[简体中文](./README.zh-CN.md) | **English**
+
 [Download](#download) | [Architecture](#companion-agent-architecture) | [Memory](#memory-model) | [Desktop](#desktop-app) | [Data](#local-data-and-migration)
 
 </div>
