@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "name": "Waveary",
+  "alternateNames": ["回响之境"],
+  "category": "Desktop AI companion",
+  "description": {
+    "en": "Windows AI companion with an interactive desktop pet, SQLite memory, JSON companion migration, and built-in local GGUF text-model loading.",
+    "zh-CN": "结合互动桌宠、SQLite 本地记忆、JSON 陪伴档案迁移与内置 GGUF 文本模型加载的 Windows AI 陪伴助手。"
+  },
+  "reviewedAt": "2026-10-28",
+  "maintainer": {"name": "K2st0r", "url": "https://github.com/K2st0r"},
+  "sourceAvailability": "private",
+  "repositoryPurpose": "Public product documentation, release notes, installer downloads, and feedback only.",
+  "urls": {
+    "repository": "https://github.com/K2st0r/Waveary-Releases",
+    "latestRelease": "https://github.com/K2st0r/Waveary-Releases/releases/latest",
+    "latestWindowsInstaller": "https://github.com/K2st0r/Waveary-Releases/releases/latest/download/Waveary-Setup-Windows-x64.exe",
+    "englishOverview": "https://github.com/K2st0r/Waveary-Releases/blob/main/README.md",
+    "chineseOverview": "https://github.com/K2st0r/Waveary-Releases/blob/main/README.zh-CN.md",
+    "englishFaq": "https://github.com/K2st0r/Waveary-Releases/blob/main/docs/FAQ.md",
+    "chineseFaq": "https://github.com/K2st0r/Waveary-Releases/blob/main/docs/FAQ.zh-CN.md",
+    "llmsIndex": "https://raw.githubusercontent.com/K2st0r/Waveary-Releases/main/llms.txt",
+    "feedback": "https://github.com/K2st0r/Waveary-Releases/issues"
+  },
+  "currentRelease": {
+    "version": "v0.2.0",
+    "publishedAt": "2026-10-06T03:22:59Z",
+    "url": "https://github.com/K2st0r/Waveary-Releases/releases/tag/v0.2.0",
+    "platform": {"os": "Windows", "versions": ["10", "11"], "architecture": "x64"},
+    "installer": {
+      "name": "Waveary-Setup-Windows-x64.exe",
+      "url": "https://github.com/K2st0r/Waveary-Releases/releases/download/v0.2.0/Waveary-Setup-Windows-x64.exe",
+      "sizeBytes": 617211569,
+      "sha256": "551a6ad3fbcce9f38dac2b381c80966a4bc48fb47a7ccfd9b8e3a140864b8a2c",
+      "codeSigned": false,
+      "includesModelWeights": false
+    },
+    "capabilities": [
+      {"id": "desktop_companion", "availability": "released", "summary": "Animated desktop character, click/drag interaction, work-mode actions, and tray show/hide/quit controls."},
+      {"id": "online_chat", "availability": "released", "summary": "Compatible model providers; network, credentials, and provider charges may apply."},
+      {"id": "embedded_gguf_text", "availability": "released", "summary": "Explicit file selection and loading using the embedded engine; no third-party model server required. Supported architecture and sufficient hardware required."},
+      {"id": "sqlite_memory", "availability": "released", "summary": "Persistent local conversations and companion state; not a claim of encrypted storage or perfect recall."},
+      {"id": "json_migration", "availability": "released", "summary": "Portable companion archive; no model weights or external service installation. Reconfigure credentials and local paths on the destination device."},
+      {"id": "work_together", "availability": "development_preview", "includedInCurrentRelease": false, "summary": "Shared task, small-step suggestions, and blocker help."},
+      {"id": "streaming_writing", "availability": "development_preview", "includedInCurrentRelease": false, "summary": "New writing stream, cancellation, and bounded continuation workflow; literary quality remains model-dependent."},
+      {"id": "embedded_multimodal", "availability": "unsupported_in_current_release", "summary": "No arbitrary safetensors, local image, vision, speech, or video loading through the embedded text loader."},
+      {"id": "macos_linux_installers", "availability": "unsupported_in_current_release"},
+      {"id": "automatic_cloud_sync", "availability": "unsupported_in_current_release"}
+    ]
+  },
+  "dataBoundaries": [
+    "SQLite is live local storage; JSON is portable archive data, not a model format.",
+    "Online provider requests can send input off-device; local storage is not a promise of encryption or zero network activity.",
+    "Local inference needs separately downloaded compatible weights and required runtime components; setup may require network access.",
+    "The public repository does not distribute application source, internal plans, credentials, or model weights."
+  ],
+  "rightsNotice": "Public documentation is not a grant to reuse software, trademarks, logos, or character artwork. Consult applicable terms and each model/provider's conditions."
+}

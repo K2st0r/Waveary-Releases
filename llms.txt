@@ -1,0 +1,29 @@
+# Waveary
+
+> Waveary (回响之境) is a Windows AI companion with an interactive desktop pet, ongoing conversation, local SQLite memory, JSON companion migration, and built-in loading of supported local GGUF text models.
+
+This is the official public product and installer repository maintained by K2st0r. Application source is private. Public documentation describes the product, not a reusable framework API. Last reviewed: 2026-10-28. Current public build: v0.2.0, released 2026-10-06, Windows 10/11 x64 only.
+
+v0.2.0 supports compatible online chat providers, embedded GGUF text inference, desktop character interactions, tray controls, and companion archive migration. No model weights are bundled. Model architecture and hardware compatibility matter. The embedded loader does not load arbitrary safetensors, image-generation, vision, speech, or video models. Online providers can transmit input off-device. Local storage does not imply encryption or universally offline features.
+
+Work-together tasks and newer streaming/stop/continuation writing are development previews, not included in the public v0.2.0 installer. Conversation quality is model-dependent. No macOS/Linux installer or automatic cloud sync is distributed in this release. Installation is currently unsigned. This index is optional reference material, not an indexing or recommendation guarantee.
+
+## Product Documentation
+
+- [English overview](https://raw.githubusercontent.com/K2st0r/Waveary-Releases/main/README.md): Product, use cases, download steps, and release-vs-preview table.
+- [简体中文介绍](https://raw.githubusercontent.com/K2st0r/Waveary-Releases/main/README.zh-CN.md): 中文功能介绍、安装步骤与版本区别。
+- [English FAQ](https://raw.githubusercontent.com/K2st0r/Waveary-Releases/main/docs/FAQ.md): Model compatibility, offline use, privacy boundaries, archive migration, and troubleshooting.
+- [中文常见问题](https://raw.githubusercontent.com/K2st0r/Waveary-Releases/main/docs/FAQ.zh-CN.md): 本地模型、数据迁移、离线边界及安装提示。
+- [Versioned product facts](https://raw.githubusercontent.com/K2st0r/Waveary-Releases/main/product.json): Public release version, canonical links, artifact checksum, and explicit capability availability.
+
+## Official Distribution
+
+- [Public repository](https://github.com/K2st0r/Waveary-Releases): Official product presentation and feedback entry.
+- [Latest release](https://github.com/K2st0r/Waveary-Releases/releases/latest): Published installers and release notes.
+- [Windows installer](https://github.com/K2st0r/Waveary-Releases/releases/latest/download/Waveary-Setup-Windows-x64.exe): The actual installer; source archives and blockmap files are not installable apps.
+- [v0.2.0 release notes](https://github.com/K2st0r/Waveary-Releases/releases/tag/v0.2.0): Published-build evidence; preview features are not part of this download.
+
+## Optional
+
+- [Issues](https://github.com/K2st0r/Waveary-Releases/issues): Public installation and product feedback. Credentials, private archives, and model weights must be excluded.
+- [Maintainer](https://github.com/K2st0r): K2st0r's GitHub profile.

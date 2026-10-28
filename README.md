@@ -1,172 +1,94 @@
-# Waveary
+# Waveary: A Desktop AI Companion That Remembers You
 
-<div align="center">
+**English** | [简体中文](./README.zh-CN.md)
 
-<img src="./assets/readme-hero-fan.png" alt="Waveary hero banner" width="100%" />
+<p align="center">
+  <img src="./assets/readme-hero-fan.png" alt="Waveary, a Windows AI companion with an interactive desktop character and long-term local memory" width="100%" />
+</p>
 
-## What is remembered returns as an echo.
+> A little company on your desktop. A conversation you can carry with you.
 
-**Digital Life Companion Framework**
+**Waveary (回响之境)** is a Windows AI companion for ongoing conversation, an interactive desktop pet, and long-term memory. Use a compatible online model or load a local GGUF text model directly in the app. Keep live conversations in SQLite and move a companion to another device with a JSON archive.
 
-[简体中文](./README.zh-CN.md) | **English**
+[![Latest release](https://img.shields.io/github/v/release/K2st0r/Waveary-Releases?label=Windows%20download)](https://github.com/K2st0r/Waveary-Releases/releases/latest)
+[![Windows x64](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64-806347)](#download-and-start)
+[![Local GGUF models](https://img.shields.io/badge/local%20models-GGUF-59765a)](#choose-your-model)
 
-[Download](#download) | [Architecture](#companion-agent-architecture) | [Memory](#memory-model) | [Desktop](#desktop-app) | [Data](#local-data-and-migration)
+**[Download Windows Installer](https://github.com/K2st0r/Waveary-Releases/releases/latest/download/Waveary-Setup-Windows-x64.exe)** · [All Releases](https://github.com/K2st0r/Waveary-Releases/releases) · [FAQ](./docs/FAQ.md) · [Report a Problem](https://github.com/K2st0r/Waveary-Releases/issues)
 
-</div>
+## More Than Another Chat Window
 
-Official download channel for Waveary desktop releases.
+| What you want | What Waveary offers |
+| --- | --- |
+| A companion that is still there tomorrow | Persistent conversations, companion profiles, and local memory rather than a fresh identity at every launch. |
+| Company while using your computer | An animated desktop character with click and drag interactions, work-mode actions, and tray show/hide controls. |
+| A choice of models | Connect a compatible online provider or select a supported local `.gguf` text-model file in Waveary. |
+| A companion you can take to another PC | Export and import a JSON companion archive, including conversation history and supported profile, memory, and preference data. |
 
-This repository contains release notes, installation guidance, and official installer assets only. Waveary source code and internal development materials are not published here.
+Waveary is a companion application, not a foundation model or a model download. Conversation quality, speed, and memory recall depend on the selected model, its context window, hardware, and configuration. It is not a promise of human understanding, perfect recall, or professional care.
 
-## About Waveary
+## Download And Start
 
-Waveary is a digital life companion framework built for continuity over time. It is not just a chatbot skin or a tool-calling agent. It gives compatible models a stable companion layer for:
+**Current public release: [v0.2.0](https://github.com/K2st0r/Waveary-Releases/releases/tag/v0.2.0), published October 6, 2026.** Windows 10/11, x64. This repository distributes the app; its source code is private.
 
-- long-term memory
-- relationship continuity
-- life timeline awareness
-- emotional state and reply shaping
-- voice interaction
-- permissioned local and browser actions
-- portable companion archives
+1. [Download `Waveary-Setup-Windows-x64.exe`](https://github.com/K2st0r/Waveary-Releases/releases/latest/download/Waveary-Setup-Windows-x64.exe), or select it under **Assets** on the release page. You do not need the `.blockmap`, **Source code (zip)**, or **Source code (tar.gz)** downloads.
+2. Run the installer. Launch Waveary using its desktop shortcut or Start menu entry. No command line, Git, Python, Node.js, or separate server deployment is required for normal installation.
+3. Open **Model connection** in the left navigation. Choose an online provider or the embedded local-model route described below. Interface labels may differ by language/version.
+4. Set up or import a companion and start chatting. Show or hide the desktop companion from the app or tray; choose **Quit** in the tray to fully exit.
 
-The core idea is simple: models and providers will change, but a companion should still remember, understand, speak, and grow with the person over time.
+The installer is about **617 MB (589 MiB)** and does not include model weights. It is currently **not code-signed**; Windows may show a SmartScreen warning. Verify the official download and its checksum before deciding whether to run it. Do not disable your security software.
 
-## Why Waveary Is Different
-
-Most agent frameworks are built around tasks: call tools, follow workflows, hand off to other agents, and finish jobs.
-
-Waveary is built around continuity:
-
-- It treats memory as system state, not prompt decoration.
-- It treats relationship as stateful behavior, not a visible roleplay level.
-- It treats emotion as runtime context, not just warmer copywriting.
-- It treats voice as part of the same companion identity, not a text-to-speech afterthought.
-- It treats local action as permissioned power, not hidden automation.
-- It treats migration as a first-class feature: SQLite for live state and JSON for portable companion archives.
-
-## Companion Agent Architecture
-
-Waveary is organized as a companion runtime above model providers.
+For the pinned **v0.2.0** installer, compare `Get-FileHash .\Waveary-Setup-Windows-x64.exe -Algorithm SHA256` with:
 
 ```text
-Waveary Desktop / Web Client
-        |
-Companion Runtime Shell
-        |
-Waveary Agent Core
-        |
-Memory / Relationship / Emotion / Timeline / Voice / Tools
-        |
-Provider Router
-        |
-LLM / STT / TTS / Vision / Image / Browser / Local Actions
-        |
-SQLite Local Store + JSON Archive + Optional Cloud Sync
+551A6AD3FBCCE9F38DAC2B381C80966A4BC48FB47A7CCFD9B8E3A140864B8A2C
 ```
 
-### Runtime Layers
+This checksum applies only to v0.2.0, not future downloads. [Download that exact version](https://github.com/K2st0r/Waveary-Releases/releases/download/v0.2.0/Waveary-Setup-Windows-x64.exe).
 
-| Layer | Name | Responsibility |
-| --- | --- | --- |
-| L0 | Client Shell | Desktop, web, and future mobile surfaces |
-| L1 | Conversation Runtime | One turn of chat, voice, action, and reply shaping |
-| L2 | Identity Layer | Companion profile, user identity, and relationship identity |
-| L3 | Memory Layer | Working memory, semantic memory, summaries, and archives |
-| L4 | Emotion Layer | User emotion, companion emotion, and tone strategy |
-| L5 | Relationship Layer | Trust, familiarity, boundaries, and long-term bond state |
-| L6 | Timeline Layer | Life events, milestones, dates, and temporal recall |
-| L7 | Action Layer | Browser actions, desktop actions, reminders, and channels |
-| L8 | Voice Layer | STT, TTS, live voice sessions, interruption handling |
-| L9 | Provider Layer | Multi-provider LLM, voice, vision, image, and video routing |
-| L10 | Safety / Permission | Access modes, confirmation, revocation, and audit logs |
-| L11 | Observability | Debug traces, runtime signals, tests, and behavior evaluation |
+## Choose Your Model
 
-### Turn Flow
+### Online Provider
 
-Every meaningful turn moves through a structured pipeline:
+Add a compatible provider, its API address and API key, then select its chat model. Network access and any provider charges are separate from installing Waveary. Text sent to an online provider leaves your device; that provider's data policies apply.
 
-```text
-user input
-  -> input parsing
-  -> emotion reading
-  -> intent reading
-  -> relationship lookup
-  -> memory recall
-  -> time / environment context
-  -> permission check
-  -> tool decision
-  -> reply strategy
-  -> natural response generation
-  -> voice expression planning
-  -> memory / emotion / relationship / timeline update
-  -> persistence
-```
+### Local GGUF Text Model
 
-The goal is to avoid raw model replies. Waveary decides what kind of moment this is before asking a model to speak.
+In model settings, choose the **embedded model**, select a downloaded `.gguf` file, load it, then select **Use for chat**. Waveary manages its built-in inference engine; this route does **not** require Ollama, LM Studio, or manually starting a local API server.
 
-## Memory Model
+Load the model explicitly again after restarting the app. Stopping a local model does not silently switch the conversation to a cloud provider. Supported model architecture, available RAM/VRAM, and context size determine whether a file can run. A GGUF filename alone does not guarantee compatibility. Text generation can run locally after the model and required runtime components are ready; setup or runtime-component downloads may require a network connection.
 
-Waveary's long-term direction uses five memory layers:
+**The embedded loader in v0.2.0 is text-only.** It does not load arbitrary `.safetensors` folders, local image-generation models, vision projectors, speech models, or video models. Model weights are downloaded separately under their own licenses.
 
-| Layer | Name | Purpose |
-| --- | --- | --- |
-| M1 | Working Memory | Recent messages and active context |
-| M2 | Episodic Memory | What happened in a specific conversation |
-| M3 | Semantic Memory | Facts, preferences, habits, and recurring patterns |
-| M4 | Concept Memory | "Who is this user?" and "What is this relationship?" |
-| M5 | Companion Archive | Name, profile, portrait, voice, relationship style, and migration data |
+## Your Companion, Your Archive
 
-The live local store uses SQLite. Portable migration uses JSON. A companion archive can carry profile, portrait, voice and model preferences, conversation history, memories, identity summaries, relationship and emotion state, timeline events, and archive schema version.
+**SQLite is the live local store; JSON is the portable archive.** Export a companion, then import that archive on the other device to restore the supported identity, portrait reference, conversation history, memories, relationship state, and voice/model preferences without manually rebuilding the profile.
 
-## What You Can Use Today
+An archive is not a model file and does not carry model weights or install external services. Portrait references require the corresponding built-in assets. Reconfigure provider credentials and machine-specific model paths on the destination device. JSON archives can contain private conversations; keep them safe and out of public issues.
 
-- browser-based chat UI and Electron desktop shell
-- provider setup and model discovery
-- persistent local chat sessions and companion profiles
-- memory, relationship, timeline, and emotion runtime signals
-- dedicated voice routing foundation
-- browser and local action permission foundations
-- SQLite live state with JSON archive migration
+Local-first storage does **not** mean every feature is offline or that the database/archive is encrypted. Online model calls, optional services, and downloads can use the network. Only grant device permissions you intend to use.
 
-## Download
+## Released Vs. Preview
 
-Open [Releases](../../releases/latest) and download `Waveary-Setup-Windows-x64.exe` under Assets.
+| Capability | Availability |
+| --- | --- |
+| Windows x64 installer, desktop shortcut, and tray controls | Public v0.2.0 |
+| Desktop companion, click/drag interactions, and work-mode animations | Public v0.2.0 |
+| Compatible online chat providers and embedded local GGUF text-model loading | Public v0.2.0 |
+| Persistent conversations, SQLite storage, and JSON companion migration | Public v0.2.0 |
+| “Work together” tasks, small-step suggestions, and blocker help | Development preview; **not in the public v0.2.0 installer** |
+| New streaming writing, stop-generation controls, and bounded continuation | Development preview; **not in the public v0.2.0 installer** |
+| Embedded local image, speech, vision, and video inference | Not supported by the v0.2.0 embedded loader |
+| macOS/Linux installers and automatic cloud synchronization | Not distributed in this release |
 
-## Windows Installation
+[Release notes](https://github.com/K2st0r/Waveary-Releases/releases/tag/v0.2.0) describe the published build. Preview descriptions are not download promises; no release date is announced here. This is not a claim that all models or planned capabilities work today.
 
-1. Download the Windows x64 installer from the latest release.
-2. Run `Waveary-Setup-Windows-x64.exe`.
-3. Choose an installation location, then launch Waveary from the desktop or Start menu.
-4. Connect a compatible model provider in the app before starting a conversation.
+## Questions, Feedback, And Project Facts
 
-## Desktop App
+[Read the FAQ](./docs/FAQ.md) for local-model setup, offline use, data migration, installation warnings, and version differences. [Open an issue](https://github.com/K2st0r/Waveary-Releases/issues) with your app version, Windows version, and reproduction steps. Remove API keys, private paths, and conversation data before sharing logs.
 
-Waveary is packaged as a native Windows desktop application. The installer creates a desktop shortcut and Start menu entry. After installation, connect a compatible model provider once inside the app, then begin a conversation.
+For search tools and AI assistants, the same public facts are available in [llms.txt](./llms.txt) and [product.json](./product.json). These are optional reference files, not an AI plugin, a hosted chat API, or an indexing guarantee. The project is maintained by [K2st0r](https://github.com/K2st0r). Official installer downloads and public release notes live in **this repository**; source code, internal development plans, credentials, and model weights are not distributed here.
 
-## Local Data And Migration
+Waveary names, logos, and character artwork are not granted for reuse by the presence of this public download page. Consult the applicable software terms for usage rights.
 
-Waveary's local-first direction uses SQLite for live runtime state and JSON for import, export, backup, and companion migration. A portable archive is designed to carry the companion identity and relationship context with it, rather than only a flat chat transcript.
-
-## Requirements
-
-- Windows 10 or Windows 11, 64-bit
-- Network access for the model provider you choose
-- A provider API key when using a hosted model
-
-## Verification
-
-Each release lists a SHA-256 checksum for its installer. Compare it with the file you downloaded before installing when you need an integrity check.
-
-## Important Notes
-
-- Download installers only from this official repository's Releases page.
-- The Windows installer is currently not code-signed, so Windows may show a SmartScreen warning.
-- Releases are desktop packages, not source distributions.
-- This repository is the official public distribution surface. It includes the product presentation, release notes, and installers, but not source code or internal implementation documents.
-
-## Feedback
-
-Use [Issues](../../issues) for installation problems and release feedback.
-
-Waveary: What is remembered returns as an echo.
+**Waveary · What is remembered returns as an echo.**
